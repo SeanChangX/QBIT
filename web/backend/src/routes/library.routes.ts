@@ -6,7 +6,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import fs from 'fs';
 import path from 'path';
-import archiver from 'archiver';
+import { ZipArchive } from 'archiver';
 import rateLimit from 'express-rate-limit';
 import { validate } from '../middleware/validate';
 import { requireNotBanned } from '../middleware/requireNotBanned';
@@ -170,7 +170,7 @@ router.post('/batch-download', validate(libraryBatchSchema), (req, res) => {
   res.setHeader('Content-Type', 'application/zip');
   res.setHeader('Content-Disposition', 'attachment; filename="qgif-library.zip"');
 
-  const archive = archiver('zip', { zlib: { level: 6 } });
+  const archive = new ZipArchive({ zlib: { level: 6 } });
   archive.pipe(res);
   for (const f of filesToZip) {
     // Sanitize filename: only keep basename to prevent zip-slip
