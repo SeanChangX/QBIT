@@ -53,9 +53,9 @@
 <div align="center" id="in-the-wild">
 
 <!-- showcase:start (generated together with docs/showcase.json; do not edit by hand) -->
-<img src="docs/images/showcase.png" alt="World map of QBIT devices by country: 269 devices in 40 countries, 270 users; MakerWorld: 2,405 collects, 1,073 downloads, 854 likes, 444 prints" width="100%">
+<img src="docs/images/showcase.png" alt="World map of QBIT devices by country: 308 devices in 42 countries, 296 users; MakerWorld: 2,757 collects, 1,360 downloads, 971 likes, 532 prints" width="100%">
 
-<sub>As of 2026-11-10 · fleet from the <a href="https://qbit.labxcloud.com">QBIT Network</a> (simulated devices excluded) · enclosure stats from <a href="https://makerworld.com/en/models/2400803-qbit-your-iot-desk-robot-esp32-c3">MakerWorld</a> · raw numbers in <a href="docs/showcase.json">docs/showcase.json</a></sub>
+<sub>As of 2026-12-13 · fleet from the <a href="https://qbit.labxcloud.com">QBIT Network</a> (simulated devices excluded) · enclosure stats from <a href="https://makerworld.com/en/models/2400803-qbit-your-iot-desk-robot-esp32-c3">MakerWorld</a> · raw numbers in <a href="docs/showcase.json">docs/showcase.json</a></sub>
 <!-- showcase:end -->
 
 </div>
