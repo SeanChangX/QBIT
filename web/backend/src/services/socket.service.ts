@@ -195,7 +195,7 @@ export function setupSocketIo(httpServer: HttpServer, sessionMiddleware: Request
       broadcastOnlineUsers();
     }
 
-    socket.on('disconnect', (reason) => {
+    socket.on('disconnect', () => {
       const user = onlineUsers.get(socket.id);
       if (user) {
         onlineUsers.delete(socket.id);

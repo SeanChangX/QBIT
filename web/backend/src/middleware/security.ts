@@ -7,9 +7,6 @@ import { Request, Response, NextFunction } from 'express';
 import { FRONTEND_URL } from '../config';
 import logger from '../logger';
 
-// Avoid logging sensitive Authorization header
-const sensitiveHeaders = ['authorization', 'x-device-api-key'];
-
 // ---------------------------------------------------------------------------
 //  Helmet configuration
 // ---------------------------------------------------------------------------
