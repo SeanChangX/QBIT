@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build",
+      "type": "shell",
+      "command": "${userHome}/.platformio/penv/bin/pio run",
+      "options": {
+        "cwd": "${workspaceFolder}/firmware",
+        "env": {
+          "PATH": "${userHome}/.platformio/penv/bin:${env:PATH}"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$platformio"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": false
+      }
+    },
+    {
+      "label": "Flash",
+      "type": "shell",
+      "command": "${userHome}/.platformio/penv/bin/pio run --target upload && ${userHome}/.platformio/penv/bin/pio run --target uploadfs",
+      "options": {
+        "cwd": "${workspaceFolder}/firmware",
+        "env": {
+          "PATH": "${userHome}/.platformio/penv/bin:${env:PATH}"
+        }
+      },
+      "group": "none",
+      "problemMatcher": ["$platformio"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": false
+      }
+    },
+    {
+      "label": "Build Flash",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Build", "Flash"],
+      "group": "none",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": false
+      }
+    }
+  ]
+}
