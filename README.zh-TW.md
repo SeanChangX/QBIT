@@ -53,9 +53,9 @@
 <div align="center" id="in-the-wild">
 
 <!-- showcase:start (generated together with docs/showcase.json; do not edit by hand) -->
-<img src="docs/images/showcase.png" alt="QBIT 裝置世界分布圖：40 個國家共 269 台裝置、270 位使用者；MakerWorld：2,405 收藏、1,073 下載、854 讚、444 次列印" width="100%">
+<img src="docs/images/showcase.png" alt="QBIT 裝置世界分布圖：42 個國家共 308 台裝置、296 位使用者；MakerWorld：2,757 收藏、1,360 下載、971 讚、532 次列印" width="100%">
 
-<sub>資料日期 2026-11-10 · 裝置數來自 <a href="https://qbit.labxcloud.com">QBIT Network</a>（不含模擬裝置）· 外殼數據來自 <a href="https://makerworld.com/en/models/2400803-qbit-your-iot-desk-robot-esp32-c3">MakerWorld</a> · 原始數據見 <a href="docs/showcase.json">docs/showcase.json</a></sub>
+<sub>資料日期 2026-12-13 · 裝置數來自 <a href="https://qbit.labxcloud.com">QBIT Network</a>（不含模擬裝置）· 外殼數據來自 <a href="https://makerworld.com/en/models/2400803-qbit-your-iot-desk-robot-esp32-c3">MakerWorld</a> · 原始數據見 <a href="docs/showcase.json">docs/showcase.json</a></sub>
 <!-- showcase:end -->
 
 </div>
