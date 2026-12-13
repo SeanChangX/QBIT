@@ -9,8 +9,6 @@ import fs from 'fs';
 import {
   ADMIN_SESSION_SECRET,
   ADMIN_SESSION_MAX_AGE,
-  ADMIN_USERNAME,
-  ADMIN_PASSWORD,
   IS_LOCAL_DEV,
   TRUST_PROXY_FN,
 } from './config';
@@ -18,7 +16,6 @@ import { SQLiteSessionStore } from './db';
 import { helmetMiddleware, permissionsPolicyMiddleware, csrfOriginCheckSameOrigin } from './middleware/security';
 import { errorHandler } from './middleware/errorHandler';
 import adminRoutes from './routes/admin.routes';
-import logger from './logger';
 
 const adminApp = express();
 
@@ -52,7 +49,12 @@ adminApp.use(
   })
 );
 
-// ---------------------------------------------------------------------------\n//  Startup: admin credentials are auto-managed in config.ts\n// ---------------------------------------------------------------------------\n// If ADMIN_USERNAME/PASSWORD are set via environment, those are used.\n// Otherwise, random credentials are auto-generated on first startup and persisted.\n// Check logs for auto-generated credentials on first deployment.
+// ---------------------------------------------------------------------------
+//  Startup: admin credentials are auto-managed in config.ts
+// ---------------------------------------------------------------------------
+// If ADMIN_USERNAME/PASSWORD are set via environment, those are used.
+// Otherwise, random credentials are auto-generated on first startup and persisted.
+// Check logs for auto-generated credentials on first deployment.
 
 // ---------------------------------------------------------------------------
 //  Routes
