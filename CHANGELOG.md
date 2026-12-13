@@ -10,6 +10,13 @@ The web platform (`web/`) is deployed continuously and is not versioned here. Re
 
 ## [Unreleased]
 
+### Fixed
+
+- Soft AP setup portal visibility on ESP32-C3 (phones not listing `QBIT` after erase):
+  AP-only mode, no boot-time WiFi scan, channel 1, 802.11b/g Soft AP (no HT), modem sleep
+  off, Soft AP TX 5 dBm (higher Soft AP power often makes the SSID invisible on C3). STA
+  remains at 13 dBm (`-DQBIT_WIFI_AP_TX_POWER` / `-DQBIT_WIFI_TX_POWER` to override).
+
 ## [1.9.4] - 2026-11-11
 
 ### Fixed

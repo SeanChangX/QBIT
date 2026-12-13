@@ -95,8 +95,15 @@ void setup() {
         NW.setHostname(hostname.c_str());
     }
     NW.autoConnect("QBIT", apPwd.c_str());
-    // Apply AP RF stability for ESP32-C3 PCB antenna after NetWizard (fixes #2). Does not change mode; AP_STA kept for portal.
-    wifiApplyApRfStabilityForPcbAntenna();
+    // Soft AP is up after erase / failed STA — re-assert a phone-visible Soft AP
+    // (AP-only, ch1, 11b/g, low TX). NetWizard alone is often invisible on ESP32-C3.
+    if (!NW.isConfigured()) {
+        wifiHardenSetupSoftAp("QBIT", apPwd.c_str());
+        xEventGroupSetBits(connectivityBits, PORTAL_ACTIVE_BIT);
+        Serial.printf("[WiFi] Setup password (tap OLED for text): %s\n", apPwd.c_str());
+    } else {
+        wifiApplyApRfStabilityForPcbAntenna();
+    }
 
     // 8. mDNS
     if (MDNS.begin("qbit")) {

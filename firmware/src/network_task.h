@@ -32,9 +32,11 @@ unsigned long networkGetCloudWsUptimeSeconds();
 // Reset WiFi to initial state and remove saved credentials (NetWizard reset). Device will disconnect.
 void networkWifiReset();
 
-// Apply AP RF settings for ESP32-C3 PCB antenna stability (TX power, HT20). Call after portal is up.
+// Apply AP RF settings for ESP32-C3 Soft AP visibility (TX power, no modem sleep).
 void wifiApplyApRfStabilityForPcbAntenna();
-// Fixed WiFi TX power for AP and STA (#29, QBIT_WIFI_TX_POWER, default 13dBm).
+// Re-assert Soft AP for phone visibility: AP-only, ch1, 11b/g, low TX. Call after NetWizard portal start.
+void wifiHardenSetupSoftAp(const char *ssid, const char *password);
+// Fixed WiFi TX power for AP and STA (#29 / Soft AP visibility).
 // wifiTxPowerInit() registers STA/AP start handlers; call once before NW.autoConnect().
 void wifiTxPowerInit();
 void wifiApplyTxPower();

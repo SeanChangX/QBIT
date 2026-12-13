@@ -48,11 +48,16 @@
 // if the link stays down after this window.
 // Covers NetWizard /exit handler (NETWIZARD_EXIT_TIMEOUT 5s) + STA reconnect after stopPortal().
 #define WIFI_SUPPRESS_DISCONNECT_UI_MS  10000
-// WiFi TX power (#29): one fixed level for AP and STA, applied whenever an interface starts.
-// 13dBm is what the setup portal has used since #2; ESP32-C3 SuperMini boards fail to associate
-// at 19.5dBm. Override via build flags, e.g. -DQBIT_WIFI_TX_POWER=WIFI_POWER_19_5dBm
+// WiFi TX power (#29 / Soft AP visibility on ESP32-C3 PCB antenna):
+// - STA (home WiFi): 13dBm — 19.5dBm breaks association on SuperMini-class boards (#29).
+// - Soft AP (setup): 8.5dBm — higher Soft AP TX often makes SSID invisible on phones
+//   (arduino-esp32#6551). Override with -DQBIT_WIFI_TX_POWER / -DQBIT_WIFI_AP_TX_POWER.
 #ifndef QBIT_WIFI_TX_POWER
 #define QBIT_WIFI_TX_POWER      WIFI_POWER_13dBm
+#endif
+#ifndef QBIT_WIFI_AP_TX_POWER
+// 8.5 was still invisible on some C3 + phone combos; 5dBm is widely reported to make Soft AP show up.
+#define QBIT_WIFI_AP_TX_POWER   WIFI_POWER_5dBm
 #endif
 
 // Bitmap poke: 1bpp row-major, size = (height_pages) * width, height_pages <= 8
@@ -1003,23 +1008,56 @@ void mqttPublishServerConnectionState(bool connected) {
     _mqttClient.publish(topic.c_str(), connected ? "online" : "offline", true);
 }
 
-// Apply AP RF settings for ESP32-C3 PCB antenna boards (fixes #2): TX power and HT20.
+// Apply AP RF settings for ESP32-C3 Soft AP visibility: low TX, no modem sleep.
 // Call after NetWizard has started the portal (AP or AP_STA). Does not change WiFi mode.
 void wifiApplyApRfStabilityForPcbAntenna() {
 #if defined(ESP32)
     wifi_mode_t m = WiFi.getMode();
     if (m == WIFI_AP || m == WIFI_AP_STA) {
+        WiFi.setSleep(false);
+        esp_wifi_set_ps(WIFI_PS_NONE);
         wifiApplyTxPower();
-        esp_wifi_set_bandwidth(WIFI_IF_AP, WIFI_BW_HT20);
+        // Prefer legacy 11b/g Soft AP beacons — HT/11n Soft AP is often missed by phones on C3.
+        esp_wifi_set_protocol(WIFI_IF_AP, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G);
     }
 #endif
 }
 
-// Set the fixed TX power (QBIT_WIFI_TX_POWER). setTxPower() is global to AP and STA and needs
-// the radio started; the level carries over mode switches such as stopPortal() (AP_STA -> STA).
+// Force a clean, phone-visible Soft AP after NetWizard (or after any STA scan that disrupted it).
+void wifiHardenSetupSoftAp(const char *ssid, const char *password) {
+#if defined(ESP32)
+    if (!ssid || !ssid[0]) return;
+    WiFi.mode(WIFI_AP);
+    delay(50);
+    WiFi.setSleep(false);
+    esp_wifi_set_ps(WIFI_PS_NONE);
+    esp_wifi_set_protocol(WIFI_IF_AP, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G);
+    // Channel 1: quieter than 6 in many homes; max 4 clients.
+    bool ok = WiFi.softAP(ssid, (password && password[0]) ? password : nullptr, 1, 0, 4);
+    wifiApplyTxPower();
+    Serial.printf("[WiFi] Harden Soft AP ok=%d SSID=%s IP=%s ch=%d mode=%d tx=%d mac=%s\n",
+                  (int)ok,
+                  ssid,
+                  WiFi.softAPIP().toString().c_str(),
+                  WiFi.channel(),
+                  (int)WiFi.getMode(),
+                  (int)WiFi.getTxPower(),
+                  WiFi.softAPmacAddress().c_str());
+#else
+    (void)ssid;
+    (void)password;
+#endif
+}
+
+// Soft AP uses QBIT_WIFI_AP_TX_POWER (default 8.5dBm); STA uses QBIT_WIFI_TX_POWER (13dBm).
+// setTxPower() needs the radio started; level carries over mode switches such as stopPortal().
 void wifiApplyTxPower() {
 #if defined(ESP32)
-    if (WiFi.getMode() != WIFI_OFF)
+    wifi_mode_t m = WiFi.getMode();
+    if (m == WIFI_OFF) return;
+    if (m == WIFI_AP || m == WIFI_AP_STA)
+        WiFi.setTxPower(QBIT_WIFI_AP_TX_POWER);
+    else
         WiFi.setTxPower(QBIT_WIFI_TX_POWER);
 #endif
 }
@@ -1030,7 +1068,10 @@ void wifiTxPowerInit() {
 #if defined(ESP32)
     WiFi.onEvent([](arduino_event_id_t, arduino_event_info_t) { wifiApplyTxPower(); },
                  ARDUINO_EVENT_WIFI_STA_START);
-    WiFi.onEvent([](arduino_event_id_t, arduino_event_info_t) { wifiApplyTxPower(); },
-                 ARDUINO_EVENT_WIFI_AP_START);
+    WiFi.onEvent([](arduino_event_id_t, arduino_event_info_t) {
+        wifiApplyTxPower();
+        WiFi.setSleep(false);
+        esp_wifi_set_ps(WIFI_PS_NONE);
+    }, ARDUINO_EVENT_WIFI_AP_START);
 #endif
 }
