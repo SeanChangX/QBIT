@@ -68,7 +68,8 @@ adminApp.use('/api', adminRoutes);
 const adminStaticDir = path.join(__dirname, '..', 'static', 'admin');
 if (fs.existsSync(adminStaticDir)) {
   adminApp.use(express.static(adminStaticDir));
-  adminApp.get('*', (_req, res) => {
+  // SPA fallback. Express 5 (path-to-regexp v8) needs a named wildcard; {} makes it match / too.
+  adminApp.get('/{*splat}', (_req, res) => {
     res.sendFile(path.join(adminStaticDir, 'index.html'));
   });
 } else {
