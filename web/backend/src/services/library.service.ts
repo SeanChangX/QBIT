@@ -24,7 +24,6 @@ const stmtGetByContentHash = db.prepare('SELECT id FROM library WHERE contentHas
 const stmtUpdateContentHash = db.prepare('UPDATE library SET contentHash = ? WHERE id = ?');
 const stmtDelete = db.prepare('DELETE FROM library WHERE id = ?');
 const stmtDeleteStars = db.prepare('DELETE FROM library_stars WHERE libraryId = ?');
-const stmtGetById = db.prepare('SELECT * FROM library WHERE id = ?');
 const stmtIncrementDownload = db.prepare('UPDATE library SET downloadCount = COALESCE(downloadCount, 0) + 1 WHERE id = ?');
 const stmtStarCounts = db.prepare('SELECT libraryId, COUNT(*) as cnt FROM library_stars GROUP BY libraryId');
 const stmtStarGet = db.prepare('SELECT 1 FROM library_stars WHERE userId = ? AND libraryId = ?');

@@ -24,7 +24,6 @@ import deviceRoutes from './routes/device.routes';
 import libraryRoutes from './routes/library.routes';
 import reportRoutes from './routes/report.routes';
 import healthRoutes from './routes/health.routes';
-import type { Request } from 'express';
 
 const app = express();
 

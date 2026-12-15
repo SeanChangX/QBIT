@@ -7,7 +7,6 @@ import path from 'path';
 import fs from 'fs';
 import { Store, SessionData } from 'express-session';
 import { LIBRARY_DIR } from './config';
-import logger from './logger';
 
 const DB_PATH = path.join(LIBRARY_DIR, 'qbit.db');
 

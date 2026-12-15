@@ -82,7 +82,6 @@ export interface DeviceRecordItem {
 }
 
 export function getDeviceRecordList(): DeviceRecordItem[] {
-  const now = new Date().toISOString();
   const rows = stmtRecordAll.all() as {
     deviceId: string;
     name: string;
