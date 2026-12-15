@@ -10,6 +10,11 @@ The web platform (`web/`) is deployed continuously and is not versioned here. Re
 
 ## [Unreleased]
 
+### Fixed
+
+- Devices in time zones listed on the dashboard but missing from the firmware table
+  (including Asia/Tehran, UTC+3:30) now show the correct local time.
+
 ## [1.9.4] - 2026-11-11
 
 ### Fixed
